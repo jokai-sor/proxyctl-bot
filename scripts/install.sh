@@ -36,6 +36,7 @@ PROXYCTL_BOT_ALLOWED_USER_IDS=$ALLOWED_USER_IDS
 PROXYCTL_BOT_PROXYCTL_BIN=$PROXYCTL_BIN
 PROXYCTL_BOT_RUNNER=sudo -n
 PROXYCTL_BOT_CMD_TIMEOUT=30
+PROXYCTL_BOT_AUDIT_TIMEOUT=90
 PROXYCTL_BOT_LOG_LEVEL=INFO
 ENV
 chmod 600 "$BOT_ENV_FILE"
@@ -47,13 +48,16 @@ Cmnd_Alias PROXYCTL_BOT_CMDS = \\
     $PROXYCTL_BIN doctor, \\
     $PROXYCTL_BIN user list, \\
     $PROXYCTL_BIN user add * --random --format telegram, \\
-    $PROXYCTL_BIN user access * --format telegram, \\
+    $PROXYCTL_BIN user access * --format generic, \\
     $PROXYCTL_BIN user access * --reset-password --format telegram, \\
     $PROXYCTL_BIN user lock *, \\
     $PROXYCTL_BIN user unlock *, \\
+    $PROXYCTL_BIN user delete *, \\
     $PROXYCTL_BIN usage, \\
     $PROXYCTL_BIN usage --user *, \\
     $PROXYCTL_BIN quota list, \\
+    $PROXYCTL_BIN quota set * *, \\
+    $PROXYCTL_BIN quota del *, \\
     $PROXYCTL_BIN audit
 
 $BOT_USER ALL=(root) NOPASSWD: PROXYCTL_BOT_CMDS

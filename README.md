@@ -1,6 +1,6 @@
 # proxyctl-bot
 
-Telegram bot frontend for `proxyctl`.
+Telegram bot frontend for `proxyctl` with inline menus and guided admin flows.
 
 `proxyctl-bot` is a standalone project that provides a constrained Telegram interface for an existing `proxyctl` installation. It does not replace `proxyctl`; it calls a fixed set of `proxyctl` commands through a restricted `sudoers` policy.
 
@@ -36,6 +36,35 @@ This project does not manage:
 - `sudo -n` with explicit command allowlist
 - no arbitrary shell passthrough
 
+## Interface
+
+The bot supports both:
+
+- classic slash commands
+- interactive inline menus with guided prompts
+
+Main menu sections:
+
+- `Сводка`
+- Doctor
+- `Пользователи`
+- `Трафик`
+- `Квоты`
+- `Справка`
+
+User workflows available from buttons:
+
+- list users
+- add user
+- show access
+- reset access
+- lock user
+- unlock user
+- delete user
+- quota list
+- quota set
+- quota delete
+
 ## Supported commands
 
 ```text
@@ -49,6 +78,7 @@ This project does not manage:
 /unlock <username>
 /usage [username]
 /quota_list
+/summary
 /audit
 /help
 ```
