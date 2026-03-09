@@ -1,0 +1,16 @@
+[Unit]
+Description=proxyctl Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=proxyctl-bot
+Group=proxyctl-bot
+EnvironmentFile=/etc/proxyctl-bot/bot.env
+ExecStart=/usr/bin/env python3 /usr/local/lib/proxyctl-bot/proxyctl_bot.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
